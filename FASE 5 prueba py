@@ -1,0 +1,23 @@
+# Problema 3 - Control de Inventario
+# Tienda de accesorios para celulares
+# Autora: Karen Cortes
+
+inventario = [
+    ["A001", "Audifonos Bluetooth", 3, 10],
+    ["A002", "Cargador Tipo C", 15, 12],
+    ["A003", "Forro iPhone 13", 2, 8],
+    ["A004", "Vidrio Templado", 20, 15],
+    ["A005", "Bateria Samsung A54", 5, 5],
+    ["A006", "Cable USB", 0, 20],
+]
+
+def cantidad_a_pedir(actual, minimo):
+    if actual < minimo:
+        return minimo - actual
+    else:
+        return 0
+
+for fila in inventario:
+    codigo, nombre, actual, minimo = fila
+    pedir = cantidad_a_pedir(actual, minimo)
+    print(codigo, "-", nombre, ": pedir", pedir, "unidades")
